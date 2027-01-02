@@ -38,6 +38,7 @@ jobs:
           make -C kernel/samsung/golden ARCH=arm CROSS_COMPILE=$CROSS omni_golden_defconfig
           make -C kernel/samsung/golden ARCH=arm CROSS_COMPILE=$CROSS -j4 zImage
           cd device/samsung/golden
+          sed -i '/android:externalApps/d' overlay/frameworks/base/core/res/res/xml/storage_list.xml
           sed -i '/case POWER_HINT_CPU_BOOST:/d' opensource/power/power.c
           sed -i '/^BOARD_SEPOLICY_UNION/,/zygote.te/d; /^BOARD_SEPOLICY_DIRS/d' BoardConfig.mk
           rm -rf overlay/packages overlay/frameworks/base/core/res/res/values/arrays.xml
